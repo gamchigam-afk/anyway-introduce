@@ -5,19 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f5f3">
-<meta name="description" content="Anyway. Introduce — Discover what we make.">
+<meta name="description" content="Anyway. Introduce — Discover our projects and creations.">
 <title>Anyway. Introduce</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
 :root {
     --bg: #f5f5f3;
-    --black: #171717;
+    --black: #111;
     --gray: #777;
-    --line: rgba(0,0,0,.13);
+    --line: #d9d9d5;
 }
 
 * {
@@ -43,15 +41,16 @@ a {
     text-decoration: none;
 }
 
-.progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 3px;
-    width: 0%;
-    background: var(--black);
-    z-index: 1000;
+button {
+    font: inherit;
 }
+
+::selection {
+    background: #111;
+    color: white;
+}
+
+/* HEADER */
 
 header {
     position: fixed;
@@ -63,30 +62,26 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(245,245,243,.9);
+    background: rgba(245,245,243,.88);
     backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--line);
     z-index: 100;
+    border-bottom: 1px solid rgba(0,0,0,.06);
 }
 
 .logo {
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -1.2px;
-}
-
-.logo span {
-    font-weight: 400;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -1px;
 }
 
 nav {
     display: flex;
-    gap: 30px;
+    gap: 35px;
 }
 
 nav a {
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 1px;
     transition: opacity .25s;
 }
@@ -95,189 +90,144 @@ nav a:hover {
     opacity: .45;
 }
 
-section {
-    padding-left: 10%;
-    padding-right: 10%;
-}
+/* HERO */
 
 .hero {
     min-height: 100vh;
+    padding: 180px 10% 100px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    position: relative;
-    padding-top: 90px;
 }
 
-.eyebrow {
+.hero-label {
     font-size: 11px;
-    letter-spacing: 3px;
-    font-weight: 600;
-    margin-bottom: 28px;
-    color: var(--gray);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
 }
 
 .hero h1 {
-    font-size: clamp(65px, 12vw, 160px);
-    line-height: .9;
-    letter-spacing: -10px;
-    font-weight: 800;
+    font-size: clamp(65px, 11vw, 155px);
+    line-height: .92;
+    letter-spacing: -9px;
+    font-weight: 900;
 }
 
-.hero h1 .outline {
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--black);
+.hero h1 span {
+    display: block;
 }
 
 .hero-description {
     margin-top: 45px;
     font-size: 15px;
     line-height: 1.9;
-    color: #555;
-    max-width: 460px;
+    color: var(--gray);
 }
 
-.scroll-indicator {
-    position: absolute;
-    bottom: 45px;
-    left: 10%;
+.scroll-hint {
+    margin-top: 80px;
     font-size: 10px;
     letter-spacing: 2px;
-    color: var(--gray);
+    font-weight: 700;
 }
 
-.scroll-indicator::after {
-    content: "";
-    display: block;
-    width: 1px;
-    height: 38px;
-    background: #777;
-    margin-top: 15px;
+/* COMMON */
+
+section {
+    padding: 130px 10%;
 }
 
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    margin-bottom: 65px;
-}
-
-.section-number {
+.section-label {
     font-size: 11px;
     letter-spacing: 2px;
-    color: var(--gray);
-    margin-bottom: 15px;
+    font-weight: 800;
+    margin-bottom: 50px;
 }
 
-.section-heading h2 {
-    font-size: clamp(38px, 6vw, 76px);
+.section-title {
+    font-size: clamp(38px, 6vw, 75px);
     letter-spacing: -4px;
+    line-height: 1.05;
+    font-weight: 800;
 }
 
-.section-subtitle {
-    color: var(--gray);
-    font-size: 12px;
-    line-height: 1.8;
-    text-align: right;
+/* PROJECT INDEX */
+
+.project-index {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
 }
 
-.index-section {
-    padding-top: 140px;
-    padding-bottom: 150px;
+.project-list {
+    margin-top: 70px;
     border-top: 1px solid var(--line);
 }
 
-.index-list {
-    border-top: 1px solid var(--black);
-}
-
-.index-item {
-    display: grid;
-    grid-template-columns: 70px 1fr 150px 30px;
+.project-link {
+    display: flex;
     align-items: center;
-    padding: 27px 5px;
+    justify-content: space-between;
+    padding: 28px 5px;
     border-bottom: 1px solid var(--line);
-    transition: padding .3s, background .3s;
+    transition: padding .3s, opacity .3s;
 }
 
-.index-item:hover {
+.project-link:hover {
     padding-left: 18px;
-    padding-right: 18px;
-    background: rgba(0,0,0,.025);
 }
 
-.index-number {
-    color: var(--gray);
-    font-size: 12px;
-}
-
-.index-name {
-    font-size: clamp(22px, 3vw, 36px);
-    font-weight: 700;
+.project-link h3 {
+    font-size: clamp(22px, 4vw, 42px);
+    font-weight: 800;
     letter-spacing: -1.5px;
 }
 
-.index-type {
-    font-size: 10px;
-    letter-spacing: 1px;
+.project-link span {
+    font-size: 11px;
     color: var(--gray);
+    letter-spacing: 1px;
 }
 
-.index-arrow {
-    font-size: 20px;
-    text-align: right;
-    transition: transform .3s;
-}
-
-.index-item:hover .index-arrow {
-    transform: translate(5px, -5px);
-}
-
-.projects {
-    border-top: 1px solid var(--line);
-}
+/* PROJECT DETAILS */
 
 .project {
-    padding-top: 130px;
-    padding-bottom: 130px;
     border-bottom: 1px solid var(--line);
-    scroll-margin-top: 75px;
 }
 
-.project-top {
+.project-heading {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 45px;
 }
 
 .project-number {
     font-size: 12px;
-    letter-spacing: 2px;
     color: var(--gray);
-}
-
-.project-type {
-    border: 1px solid var(--line);
-    border-radius: 30px;
-    padding: 8px 15px;
-    font-size: 10px;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
 }
 
 .project h2 {
-    font-size: clamp(42px, 8vw, 100px);
+    font-size: clamp(42px, 7vw, 85px);
     letter-spacing: -5px;
-    margin-bottom: 35px;
+    font-weight: 900;
+}
+
+.project-category {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 1px;
 }
 
 .project-image {
     width: 100%;
-    aspect-ratio: 16 / 8.5;
-    background: #e7e7e3;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    position: relative;
-    margin-bottom: 35px;
+    background: #e8e8e5;
+    border-radius: 3px;
 }
 
 .project-image img {
@@ -292,153 +242,156 @@ section {
     transform: scale(1.025);
 }
 
-.project-bottom {
+.project-info {
     display: flex;
     justify-content: space-between;
-    align-items: start;
-    gap: 30px;
+    align-items: flex-start;
+    gap: 40px;
+    margin-top: 35px;
 }
 
 .project-description {
     max-width: 600px;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 2;
-    color: #555;
+    color: #666;
+    word-break: keep-all;
 }
 
-.project-link {
+.visit-link {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    border-bottom: 1px solid var(--black);
-    padding-bottom: 8px;
+    gap: 15px;
+    padding: 15px 22px;
+    border: 1px solid #111;
+    border-radius: 3px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: 1px;
     white-space: nowrap;
-    transition: opacity .25s;
+    transition: background .25s, color .25s;
 }
 
-.project-link:hover {
-    opacity: .5;
+.visit-link:hover {
+    background: #111;
+    color: white;
 }
 
-.project-link.disabled {
-    opacity: .35;
-    border-bottom-style: dashed;
-    cursor: default;
+/* ABOUT */
+
+.about {
+    background: #111;
+    color: white;
 }
+
+.about .section-label {
+    color: #888;
+}
+
+.about-content {
+    max-width: 850px;
+    font-size: clamp(30px, 5vw, 65px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1.3;
+}
+
+.about-description {
+    margin-top: 40px;
+    color: #999;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* FOOTER */
 
 footer {
-    padding: 100px 10% 40px;
-}
-
-.footer-title {
-    font-size: clamp(45px, 9vw, 110px);
-    font-weight: 800;
-    letter-spacing: -7px;
-    margin-bottom: 65px;
-}
-
-.footer-bottom {
-    padding-top: 25px;
-    border-top: 1px solid var(--line);
+    padding: 55px 10%;
     display: flex;
     justify-content: space-between;
-    color: var(--gray);
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+footer p {
     font-size: 10px;
+    color: var(--gray);
     letter-spacing: 1px;
 }
+
+/* ANIMATION */
 
 .reveal {
     opacity: 0;
     transform: translateY(35px);
-    transition: opacity .8s, transform .8s;
+    transition: opacity .8s ease, transform .8s ease;
 }
 
-.reveal.visible {
+.reveal.show {
     opacity: 1;
     transform: translateY(0);
 }
 
-@media(max-width:700px) {
+/* MOBILE */
+
+@media (max-width: 700px) {
     header {
         height: 65px;
         padding: 0 6%;
     }
 
-    .logo {
-        font-size: 15px;
-    }
-
     nav {
-        gap: 13px;
+        gap: 16px;
     }
 
     nav a {
         font-size: 9px;
-        letter-spacing: 0;
     }
 
-    section {
-        padding-left: 7%;
-        padding-right: 7%;
+    .logo {
+        font-size: 16px;
+    }
+
+    .hero {
+        padding: 150px 7% 80px;
     }
 
     .hero h1 {
         letter-spacing: -5px;
     }
 
-    .hero-description {
-        font-size: 13px;
+    section {
+        padding: 90px 7%;
     }
 
-    .section-heading {
-        display: block;
-        margin-bottom: 40px;
+    .project-heading {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
-    .section-subtitle {
-        text-align: left;
-        margin-top: 15px;
-    }
-
-    .index-item {
-        grid-template-columns: 35px 1fr 25px;
-        gap: 8px;
-    }
-
-    .index-type {
-        display: none;
-    }
-
-    .index-name {
-        font-size: 24px;
-    }
-
-    .project {
-        padding-top: 85px;
-        padding-bottom: 85px;
+    .project-info {
+        flex-direction: column;
+        gap: 25px;
     }
 
     .project h2 {
         letter-spacing: -3px;
     }
 
-    .project-image {
-        aspect-ratio: 4 / 3;
+    .about-content {
+        letter-spacing: -2px;
     }
 
-    .project-bottom {
+    footer {
+        padding: 40px 7%;
+        align-items: flex-start;
         flex-direction: column;
-    }
-
-    .footer-title {
-        letter-spacing: -4px;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        gap: 12px;
     }
 }
 </style>
@@ -446,245 +399,229 @@ footer {
 
 <body>
 
-<div class="progress" id="progress"></div>
-
 <header>
-    <a href="#home" class="logo">Anyway<span>.</span> Introduce</a>
+    <a class="logo" href="#home">Anyway. Introduce</a>
 
     <nav>
         <a href="#home">HOME</a>
-        <a href="#index">PROJECTS</a>
-        <a href="#footer">ABOUT</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#about">ABOUT</a>
+        <a href="https://gamchigam-afk.github.io/anyway/">STUDIO ↗</a>
     </nav>
 </header>
 
+<main>
+
 <!-- HERO -->
+
 <section class="hero" id="home">
+    <div class="hero-label reveal">ANYWAY. STUDIO — PROJECT DIRECTORY</div>
 
-    <div class="eyebrow">ANYWAY. STUDIO PRESENTS</div>
-
-    <h1>
-        Discover<br>
-        <span class="outline">what we</span><br>
-        make.
+    <h1 class="reveal">
+        Discover
+        <span>what we</span>
+        <span>make.</span>
     </h1>
 
-    <p class="hero-description">
-        Anyway.에서 만든 다양한 웹 서비스와 프로젝트를 소개합니다.<br>
-        아이디어에서 시작해 실제 경험으로 만들어지는 것들.
+    <p class="hero-description reveal">
+        A collection of ideas, experiments and creations.<br>
+        Explore the projects made by Anyway.
     </p>
 
-    <div class="scroll-indicator">SCROLL TO EXPLORE</div>
-
+    <div class="scroll-hint reveal">SCROLL TO EXPLORE ↓</div>
 </section>
 
 <!-- PROJECT INDEX -->
-<section class="index-section" id="index">
 
-    <div class="section-heading reveal">
-        <div>
-            <div class="section-number">01 / INDEX</div>
-            <h2>Projects.</h2>
-        </div>
+<section class="project-index" id="projects">
+    <div class="section-label reveal">01 — PROJECT INDEX</div>
 
-        <div class="section-subtitle">
-            Explore our projects.<br>
-            Select a project to discover more.
-        </div>
-    </div>
+    <h2 class="section-title reveal">
+        Explore<br>our projects.
+    </h2>
 
-    <div class="index-list reveal">
+    <div class="project-list reveal">
 
-        <a href="#coinlab" class="index-item">
-            <span class="index-number">01</span>
-            <span class="index-name">COINLAB</span>
-            <span class="index-type">WEB SERVICE</span>
-            <span class="index-arrow">↗</span>
+        <a class="project-link" href="#coinlab">
+            <h3>COINLAB</h3>
+            <span>01 ↗</span>
         </a>
 
-        <a href="#dday" class="index-item">
-            <span class="index-number">02</span>
-            <span class="index-name">D-DAY</span>
-            <span class="index-type">WEB SERVICE</span>
-            <span class="index-arrow">↗</span>
+        <a class="project-link" href="#dday">
+            <h3>D-DAY</h3>
+            <span>02 ↗</span>
         </a>
 
-        <a href="#gravityball" class="index-item">
-            <span class="index-number">03</span>
-            <span class="index-name">GRAVITY BALL</span>
-            <span class="index-type">GAME</span>
-            <span class="index-arrow">↗</span>
+        <a class="project-link" href="#gravityball">
+            <h3>GRAVITY BALL</h3>
+            <span>03 ↗</span>
         </a>
 
-        <a href="#webhub" class="index-item">
-            <span class="index-number">04</span>
-            <span class="index-name">WEB HUB</span>
-            <span class="index-type">PLATFORM</span>
-            <span class="index-arrow">↗</span>
+        <a class="project-link" href="#webhub">
+            <h3>WEB HUB</h3>
+            <span>04 ↗</span>
         </a>
 
     </div>
 </section>
 
-<!-- PROJECT DETAILS -->
-<div class="projects">
+<!-- COINLAB -->
 
-    <section class="project reveal" id="coinlab">
-
-        <div class="project-top">
-            <span class="project-number">PROJECT 01</span>
-            <span class="project-type">WEB SERVICE</span>
+<section class="project" id="coinlab">
+    <div class="project-heading reveal">
+        <div>
+            <div class="project-number">PROJECT 01</div>
+            <h2>COINLAB</h2>
         </div>
-
-        <h2>COINLAB.</h2>
-
-        <div class="project-image">
-            <img src="./coinlab.png" alt="COINLAB 실제 화면">
-        </div>
-
-        <div class="project-bottom">
-            <p class="project-description">
-                COINLAB은 코인과 가상 투자에 관한 정보를 다루는
-                Anyway.의 웹 프로젝트입니다.
-                시장 데이터를 살펴보고 다양한 정보를 확인할 수 있습니다.
-            </p>
-
-            <a class="project-link" href="https://gamchigam-afk.github.io/coinlab/" target="_blank" rel="noopener noreferrer">
-                VISIT PROJECT ↗
-            </a>
-        </div>
-
-    </section>
-
-    <section class="project reveal" id="dday">
-
-        <div class="project-top">
-            <span class="project-number">PROJECT 02</span>
-            <span class="project-type">WEB SERVICE</span>
-        </div>
-
-        <h2>D-DAY.</h2>
-
-        <div class="project-image">
-            <img src="./d-day.png" alt="D-DAY 실제 화면">
-        </div>
-
-        <div class="project-bottom">
-            <p class="project-description">
-                기억하고 싶은 날짜와 중요한 순간을 관리하는
-                Anyway.의 날짜 관련 웹 서비스입니다.
-                다가오는 날과 지나온 시간을 한눈에 확인할 수 있습니다.
-            </p>
-
-            <span class="project-link disabled">COMING SOON</span>
-        </div>
-
-    </section>
-
-    <section class="project reveal" id="gravityball">
-
-        <div class="project-top">
-            <span class="project-number">PROJECT 03</span>
-            <span class="project-type">GAME</span>
-        </div>
-
-        <h2>GRAVITY BALL.</h2>
-
-        <div class="project-image">
-            <img src="./gravity-ball.png" alt="GRAVITY BALL 인게임 화면">
-        </div>
-
-        <div class="project-bottom">
-            <p class="project-description">
-                중력과 물리 법칙을 활용하는 Anyway.의 게임 프로젝트입니다.
-                플레이어는 공을 조작하며 다양한 공간과
-                물리적 상황을 경험하게 됩니다.
-            </p>
-
-            <span class="project-link disabled">IN DEVELOPMENT</span>
-        </div>
-
-    </section>
-
-    <section class="project reveal" id="webhub">
-
-        <div class="project-top">
-            <span class="project-number">PROJECT 04</span>
-            <span class="project-type">PLATFORM</span>
-        </div>
-
-        <h2>WEB HUB.</h2>
-
-        <div class="project-image">
-            <img src="./web-hub.png" alt="WEB HUB 실제 화면">
-        </div>
-
-        <div class="project-bottom">
-            <p class="project-description">
-                Anyway.에서 제작한 프로젝트들을 한곳에서 모아볼 수 있는
-                프로젝트 허브입니다.
-                다양한 서비스와 게임으로 이동할 수 있습니다.
-            </p>
-
-            <a class="project-link" href="https://gamchigam-afk.github.io/web-hub/" target="_blank" rel="noopener noreferrer">
-                VISIT PROJECT ↗
-            </a>
-        </div>
-
-    </section>
-
-</div>
-
-<footer id="footer">
-
-    <div class="footer-title">Anyway.</div>
-
-    <div class="footer-bottom">
-        <span>ANYWAY. INTRODUCE</span>
-        <span>DISCOVER WHAT WE MAKE.</span>
-        <span>© 2027 ANYWAY. STUDIO</span>
+        <div class="project-category">WEB SERVICE</div>
     </div>
 
+    <div class="project-image reveal">
+        <img src="./coinlab.png" alt="COINLAB screenshot">
+    </div>
+
+    <div class="project-info reveal">
+        <p class="project-description">
+            COINLAB은 다양한 기능과 실험을 담은 Anyway.의 웹 프로젝트입니다.
+            웹 기술을 활용해 새로운 경험과 서비스를 만들어 갑니다.
+        </p>
+
+        <a class="visit-link"
+           href="https://gamchigam-afk.github.io/coinlab/"
+           target="_blank" rel="noopener noreferrer">
+            VISIT PROJECT ↗
+        </a>
+    </div>
+</section>
+
+<!-- D-DAY -->
+
+<section class="project" id="dday">
+    <div class="project-heading reveal">
+        <div>
+            <div class="project-number">PROJECT 02</div>
+            <h2>D-DAY</h2>
+        </div>
+        <div class="project-category">WEB SERVICE</div>
+    </div>
+
+    <div class="project-image reveal">
+        <img src="./d-day.png" alt="D-DAY screenshot">
+    </div>
+
+    <div class="project-info reveal">
+        <p class="project-description">
+            중요한 날짜와 일정을 기록하고 확인할 수 있는 D-DAY.
+            일상 속 날짜를 더욱 간편하게 관리하기 위한 웹 프로젝트입니다.
+        </p>
+
+        <a class="visit-link"
+           href="https://gamchigam-afk.github.io/D-day/"
+           target="_blank" rel="noopener noreferrer">
+            VISIT PROJECT ↗
+        </a>
+    </div>
+</section>
+
+<!-- GRAVITY BALL -->
+
+<section class="project" id="gravityball">
+    <div class="project-heading reveal">
+        <div>
+            <div class="project-number">PROJECT 03</div>
+            <h2>GRAVITY BALL</h2>
+        </div>
+        <div class="project-category">GAME</div>
+    </div>
+
+    <div class="project-image reveal">
+        <img src="./gravity-ball.png" alt="GRAVITY BALL screenshot">
+    </div>
+
+    <div class="project-info reveal">
+        <p class="project-description">
+            중력과 물리 법칙을 활용하는 게임 프로젝트.
+            새로운 방식의 움직임과 게임 플레이 경험을 탐구합니다.
+        </p>
+
+        <a class="visit-link"
+           href="https://gamchigam-afk.github.io/gravityball/"
+           target="_blank" rel="noopener noreferrer">
+            VISIT PROJECT ↗
+        </a>
+    </div>
+</section>
+
+<!-- WEB HUB -->
+
+<section class="project" id="webhub">
+    <div class="project-heading reveal">
+        <div>
+            <div class="project-number">PROJECT 04</div>
+            <h2>WEB HUB</h2>
+        </div>
+        <div class="project-category">WEB PLATFORM</div>
+    </div>
+
+    <div class="project-image reveal">
+        <img src="./web-hub.png" alt="WEB HUB screenshot">
+    </div>
+
+    <div class="project-info reveal">
+        <p class="project-description">
+            Anyway.에서 제작한 웹 프로젝트들을 한곳에서 만나볼 수 있는 허브.
+            여러 프로젝트를 편리하게 탐색하고 이동할 수 있습니다.
+        </p>
+
+        <a class="visit-link"
+           href="https://gamchigam-afk.github.io/web-hub/"
+           target="_blank" rel="noopener noreferrer">
+            VISIT PROJECT ↗
+        </a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+    <div class="section-label reveal">02 — ABOUT ANYWAY.</div>
+
+    <div class="about-content reveal">
+        Think.<br>
+        Make.<br>
+        Break.<br>
+        Make it again.
+    </div>
+
+    <p class="about-description reveal">
+        Anyway. is an independent development studio.<br>
+        We explore ideas and turn them into reality.<br>
+        We make things, anyway.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <a href="#home" class="footer-logo">Anyway.</a>
+    <p>© 2027 ANYWAY. STUDIO. ALL RIGHTS RESERVED.</p>
 </footer>
 
 <script>
-// Scroll progress
-const progress = document.getElementById("progress");
-
-window.addEventListener("scroll", () => {
-    const total = document.documentElement.scrollHeight - window.innerHeight;
-    const current = total > 0 ? (window.scrollY / total) * 100 : 0;
-    progress.style.width = current + "%";
-});
-
-// Reveal animation
+// Scroll reveal
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
         }
     });
 }, {
     threshold: 0.12
 });
 
-document.querySelectorAll(".reveal").forEach(element => {
+document.querySelectorAll('.reveal').forEach(element => {
     observer.observe(element);
-});
-
-// Smooth project navigation
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener("click", event => {
-        const target = document.querySelector(link.getAttribute("href"));
-
-        if (target) {
-            event.preventDefault();
-            target.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-        }
-    });
 });
 </script>
 
